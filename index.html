@@ -1,0 +1,342 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Ethan Marcin’s AI 101 portfolio, featuring Pit Wall and projects in web design, simulation, and digital forensics.">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%236b1d32'/%3E%3Cpath d='M12 12h40v40H12z' fill='none' stroke='%23c9a227' stroke-width='5'/%3E%3Cpath d='M24 18h20v6H31v9h11v6H31v13h-7z' fill='%23fff'/%3E%3C/svg%3E">
+  <title>Ethan Marcin | AI 101 Portfolio</title>
+  <style>
+    :root {
+      --maroon: #6b1d32;
+      --maroon-dark: #40101e;
+      --gold: #c9a227;
+      --gold-light: #f4e6b9;
+      --ink: #1e1a1b;
+      --muted: #5e5759;
+      --paper: #ffffff;
+      --canvas: #f2f0ed;
+      --line: #c9c1bd;
+      --border: 2px solid var(--ink);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; color: var(--ink); background: var(--canvas); font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-size: 16px; line-height: 1.6; }
+    a { color: inherit; }
+    .container { width: min(1120px, calc(100% - 2.5rem)); margin: 0 auto; }
+    .skip-link { position: absolute; z-index: 10; left: -999px; top: 0; padding: .75rem 1rem; background: var(--gold); color: #000; font-weight: 800; }
+    .skip-link:focus { left: 1rem; top: 1rem; outline: 3px solid var(--paper); }
+
+    header { position: sticky; top: 0; z-index: 5; background: rgba(255,255,255,.96); border-bottom: 4px solid var(--maroon); }
+    .nav { min-height: 66px; display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+    .wordmark { color: var(--maroon); font-size: 1.15rem; font-weight: 900; letter-spacing: -.03em; text-decoration: none; }
+    .wordmark span { color: var(--gold); }
+    nav { display: flex; align-self: stretch; }
+    nav a { display: grid; place-items: center; padding: 0 1rem; border-left: 1px solid var(--line); color: var(--ink); font-size: .84rem; font-weight: 850; letter-spacing: .04em; text-decoration: none; text-transform: uppercase; }
+    nav a:last-child { border-right: 1px solid var(--line); }
+    nav a:hover, nav a:focus-visible { background: var(--gold); color: #000; }
+
+    .hero { position: relative; overflow: hidden; padding: 5.5rem 0 5rem; background: var(--maroon); color: var(--paper); border-bottom: 12px solid var(--gold); }
+    .hero::before { content: ""; position: absolute; right: 7%; top: 0; width: min(15vw, 190px); height: 100%; background: rgba(0,0,0,.14); border-left: 2px solid rgba(255,255,255,.18); border-right: 2px solid rgba(255,255,255,.18); }
+    .hero::after { content: ""; position: absolute; right: 8.8%; top: 17%; width: min(11.5vw, 145px); height: 66%; border: 8px solid var(--gold); }
+    .hero-grid { position: relative; z-index: 1; display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(250px, .65fr); gap: 3.5rem; align-items: end; }
+    .eyebrow { margin: 0 0 .75rem; color: var(--gold-light); font-size: .82rem; font-weight: 900; letter-spacing: .14em; text-transform: uppercase; }
+    h1 { margin: 0; max-width: 710px; font-size: clamp(3.15rem, 7vw, 5.65rem); line-height: .93; letter-spacing: -.075em; }
+    .hero h1 em { color: var(--gold); font-style: normal; }
+    .intro { max-width: 670px; margin: 1.35rem 0 0; color: #f8edf0; font-size: clamp(1.05rem, 2vw, 1.25rem); }
+    .contact-card { padding: 1.35rem; border: 2px solid var(--gold); border-left-width: 8px; background: var(--maroon-dark); }
+    .contact-card p { margin: 0 0 .65rem; color: var(--gold); font-size: .75rem; font-weight: 900; letter-spacing: .12em; text-transform: uppercase; }
+    .contact-card a { display: block; margin: .48rem 0; color: white; font-size: .94rem; font-weight: 650; text-decoration: none; overflow-wrap: anywhere; }
+    .contact-card a:hover, .contact-card a:focus-visible { color: var(--gold); text-decoration: underline; }
+    .actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 2rem; }
+    .button { display: inline-flex; min-height: 44px; align-items: center; justify-content: center; padding: .68rem 1rem; border: 2px solid transparent; border-radius: 0; font-weight: 900; letter-spacing: .02em; text-decoration: none; transition: background .15s ease, color .15s ease; }
+    .button-primary { background: var(--gold); color: #241c00; }
+    .button-primary:hover { background: #fff0b9; }
+    .button-secondary { border-color: white; color: white; }
+    .button-secondary:hover { background: white; color: var(--maroon); }
+
+    main { padding: 4.75rem 0; }
+    .section { margin-top: 5.2rem; }
+    .section:first-child { margin-top: 0; }
+    .section-heading { display: grid; grid-template-columns: 68px 1fr; align-items: end; gap: .85rem; margin-bottom: 1.65rem; border-bottom: 4px solid var(--maroon); padding-bottom: .55rem; }
+    .section-number { color: var(--maroon); font-size: .82rem; font-weight: 900; letter-spacing: .12em; }
+    h2 { margin: 0; font-size: clamp(1.75rem, 4vw, 2.5rem); line-height: 1.05; letter-spacing: -.045em; }
+    h3 { margin: 0; font-size: 1.15rem; line-height: 1.25; letter-spacing: -.02em; }
+    .lead { max-width: 800px; margin: 0; color: var(--muted); font-size: 1.08rem; }
+
+    .skills { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; margin-top: 1.7rem; }
+    .skill-card { min-height: 151px; padding: 1.35rem; border: var(--border); border-left: 9px solid var(--maroon); background: var(--paper); }
+    .skill-card:nth-child(2n) { border-left-color: var(--gold); }
+    .skill-card h3 { text-transform: uppercase; font-size: .95rem; letter-spacing: .055em; }
+    .skill-card p { margin: .7rem 0 0; color: var(--muted); }
+
+    .experience { display: grid; gap: 1rem; }
+    .timeline-card { display: grid; grid-template-columns: 180px 1fr; gap: 2rem; padding: 1.45rem; border: var(--border); border-left: 10px solid var(--maroon); background: var(--paper); }
+    .timeline-card:nth-child(2n) { border-left-color: var(--gold); }
+    .timeline-date { color: var(--maroon); font-size: .86rem; font-weight: 900; line-height: 1.45; text-transform: uppercase; }
+    .timeline-date span { display: block; margin-top: .35rem; color: var(--muted); font-size: .82rem; font-weight: 700; }
+    .company { margin: .25rem 0 .9rem; color: var(--maroon); font-weight: 850; }
+    .timeline-card ul { margin: 0; padding-left: 1.2rem; color: var(--muted); }
+    .timeline-card li + li { margin-top: .38rem; }
+
+    .project-grid { display: grid; grid-template-columns: 1.25fr .75fr; gap: 1rem; }
+    .project { padding: 1.6rem; border: var(--border); background: var(--paper); }
+    .project.featured { border-top: 10px solid var(--gold); background: #fffdf7; }
+    .project-tag { display: inline-block; margin-bottom: .85rem; padding: .24rem .55rem; background: var(--maroon); color: white; font-size: .74rem; font-weight: 900; letter-spacing: .08em; text-transform: uppercase; }
+    .project h3 { font-size: 1.34rem; }
+    .project p { color: var(--muted); }
+    .project a { color: var(--maroon); font-weight: 900; }
+    .project a:hover { color: #9b7619; }
+    .project-list { display: grid; gap: 1rem; }
+    .project-list .project { display: flex; flex-direction: column; justify-content: center; border-top: 7px solid var(--maroon); }
+    .project-list .project:nth-child(2) { border-top-color: var(--gold); }
+
+    .education { display: grid; grid-template-columns: 1.3fr .7fr; gap: 1rem; }
+    .education-card, .activities-card { padding: 1.55rem; border: var(--border); background: var(--paper); }
+    .education-card { border-left: 10px solid var(--maroon); }
+    .education-card:nth-child(2) { border-left-color: var(--gold); }
+    .education-card p, .activities-card p { margin: .7rem 0 0; color: var(--muted); }
+    .coursework { margin-top: 1.1rem !important; font-size: .94rem; }
+    .activities-card { background: var(--maroon); border-color: var(--maroon); color: white; }
+    .activities-card h3 { color: var(--gold); text-transform: uppercase; letter-spacing: .04em; }
+    .activities-card ul { padding-left: 1.15rem; color: #fff; }
+    .activities-card li + li { margin-top: .4rem; }
+
+    footer { padding: 2.25rem 0; border-top: 8px solid var(--gold); background: var(--maroon-dark); color: #fff; }
+    .footer-row { display: flex; justify-content: space-between; align-items: center; gap: 1.2rem; font-size: .9rem; }
+    .footer-row a { color: var(--gold); font-weight: 900; }
+
+    @media (max-width: 760px) {
+      .container { width: min(100% - 2rem, 1120px); }
+      .nav { min-height: 60px; }
+      nav { display: none; }
+      .hero { padding: 4.5rem 0 4rem; }
+      .hero::before { right: 4%; width: 92px; }
+      .hero::after { right: 6%; width: 66px; border-width: 5px; }
+      .hero-grid, .skills, .project-grid, .education { grid-template-columns: 1fr; gap: 1rem; }
+      .contact-card { max-width: 440px; }
+      main { padding: 3.6rem 0; }
+      .section { margin-top: 4rem; }
+      .section-heading { grid-template-columns: 48px 1fr; }
+      .timeline-card { grid-template-columns: 1fr; gap: .8rem; padding: 1.3rem; }
+      .timeline-date span { display: inline; margin-left: .35rem; }
+      .footer-row { align-items: flex-start; flex-direction: column; }
+    }
+    @media (max-width: 420px) { h1 { font-size: 2.85rem; } .actions { display: grid; } .button { width: 100%; } }
+    :focus-visible { outline: 3px solid #946411; outline-offset: 4px; }
+    [id] { scroll-margin-top: 5.5rem; }
+    .hero { padding: 3.3rem 0; }
+    .hero::before, .hero::after { pointer-events: none; }
+    main { padding-top: 3rem; }
+    .section-heading { display: block; }
+    .section-heading .section-number { display: none; }
+    .case-stack { display: grid; gap: 1.5rem; }
+    .case { scroll-margin-top: 5.5rem; min-width: 0; }
+    .case > h3, .case-heading h3 { font-size: clamp(1.45rem, 4vw, 2rem); line-height: 1.15; }
+    .case h4 { margin: 1.35rem 0 .4rem; color: var(--maroon-dark); font-size: 1.04rem; }
+    .case p { margin: .55rem 0 1rem; }
+    .case p:last-child { margin-bottom: 0; }
+    .case-media { margin: 1rem 0 1.35rem; }
+    .case-media img, .case-media video { display: block; width: 100%; height: auto; border: 1px solid var(--line); }
+    .case-media video { aspect-ratio: 16 / 9; background: #1e1a1b; }
+    figcaption { color: var(--muted); font-size: .9rem; margin-top: .45rem; }
+    .case-links { display: flex; flex-wrap: wrap; align-items: center; gap: .65rem 1.2rem; margin: .75rem 0 1rem; }
+    .case-links .button-primary { color: #241c00; }
+    .case-links .button-primary:hover { color: #241c00; }
+    .case-links a:not(.button) { display: inline-flex; align-items: center; min-height: 44px; }
+    .case-text { max-width: 76ch; }
+    .case-details { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 1rem 2rem; }
+    .case-details > div { border-top: 2px solid var(--line); }
+    .case-details h4 { margin-top: .8rem; }
+    .project-pair { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 1.2rem; }
+    .project-pair .project { border-top: 5px solid var(--maroon); }
+    .thumbnail { aspect-ratio: 16 / 9; object-fit: cover; object-position: top; background: var(--canvas); }
+    .supporting-projects { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 1rem; }
+    .supporting-projects .project { padding: 1.1rem; }
+    .pipeline { max-width: 720px; }
+    .resume-bullets li + li { margin-top: .55rem; }
+    .case details { margin-top: .8rem; }
+    summary { cursor: pointer; color: var(--maroon); font-weight: 800; min-height: 44px; align-content: center; }
+    @media (max-width: 760px) {
+      [id], .case { scroll-margin-top: 1rem; }
+      header { position: static; }
+      .nav { flex-wrap: wrap; gap: 0; padding-top: .65rem; }
+      nav { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); width: 100%; }
+      nav a { padding: .35rem .2rem; min-height: 44px; border: 0; text-align: center; line-height: 1.25; }
+      nav a:last-child { border: 0; }
+      .hero { padding: 2.3rem 0; }
+      .hero::before, .hero::after { display: none; }
+      .contact-card { display: flex; align-items: baseline; flex-wrap: wrap; gap: .25rem .65rem; padding: .65rem .8rem; }
+      .contact-card p { margin: 0; }
+      .project-pair, .case-details, .supporting-projects { grid-template-columns: minmax(0,1fr); }
+      .project { padding: 1.1rem; }
+    }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header>
+    <div class="container nav">
+      <a class="wordmark" href="#top">Ethan<span>.</span></a>
+      <nav aria-label="Primary navigation">
+        <a href="#projects">Projects</a><a href="#about">About &amp; AI Use</a><a href="#experience">Experience</a><a href="#education">Education</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero" id="top" aria-labelledby="page-title">
+    <div class="container hero-grid">
+      <div>
+        <p class="eyebrow">Cybersecurity student · AI 101 portfolio</p>
+        <h1 id="page-title">Ethan<br><em>Marcin.</em></h1>
+        <p class="intro">I study cybersecurity and forensic science at Alvernia University. This portfolio shows how I used AI to build, test, and revise classroom projects.</p>
+        <div class="actions"><a class="button button-primary" href="#pit-wall">View Pit Wall</a><a class="button button-secondary" href="#about">How I use AI</a></div>
+      </div>
+      <aside class="contact-card" aria-label="Contact details">
+        <p>Based in</p>
+        <div>Camp Hill, PA</div>
+      </aside>
+    </div>
+  </section>
+
+  <main id="main-content" class="container">
+    <section class="section" id="projects" aria-labelledby="projects-heading">
+      <div class="section-heading"><h2 id="projects-heading">AI 101 projects</h2></div>
+      <div class="case-stack">
+        <article class="project featured case" id="pit-wall">
+          <h3>Pit Wall 2026</h3>
+          <p class="lead">Manage two drivers at Monza in a browser-based Formula 1 strategy simulator.</p>
+          <div class="case-links">
+            <a class="button button-primary" href="https://ethanmarcin0.github.io/Formula-1-Strat-Game/">Play it</a>
+            <a href="https://github.com/ethanmarcin0/Formula-1-Strat-Game">View the game source on GitHub</a>
+          </div>
+          <figure class="case-media">
+            <video controls playsinline preload="metadata" poster="assets/pitwall.png" aria-label="Pit Wall gameplay demonstration" aria-describedby="game-clip-note">
+              <source src="assets/pitwall-demo.mp4" type="video/mp4">
+              <track kind="captions" src="assets/pitwall-demo.vtt" srclang="en" label="English">
+              <a href="assets/pitwall-demo.mp4">Download the Pit Wall demonstration</a>
+            </video>
+            <figcaption id="game-clip-note">Silent gameplay demonstration recorded from the local Pit Wall build. A text description follows.</figcaption>
+          </figure>
+          <details><summary>Read the gameplay description</summary><p>McLaren races at Monza. The timing tower displays the running order while the Pit Wall panel shows driver controls. The demonstration queues a pit stop, then follows a driver from an onboard camera.</p></details>
+          <div class="case-text" id="pit-wall-case">
+            <h4>Case study</h4>
+            <p>I wanted to build a Formula 1 strategy game that puts the player on the pit wall at Monza. The player manages two drivers and decides when to pit, how hard to push, and when to spend battery energy. The first version used a four-car grid and a 2D view so the basic loop could be tested before adding more visual detail.</p>
+            <p>I chose the setting, set the move from 2D to 3D, provided references and car models, and reported problems I could see while playing. Codex helped turn those decisions into a React and TypeScript game, with a simulation worker, Three.js views, controls, and automated checks. The later build added a twelve-car grid, onboard cameras, telemetry, and a debrief that shows how a strategy played out.</p>
+            <p>One visible problem was the front wheels wobbling on straights. I flagged the movement, and Codex traced it to how the 3D view animated the wheels and implemented a correction. The project log also records revisions to opening-lap contact and to rival battery behavior. Each fix had a way to reproduce the problem and a check that covered the revised behavior.</p>
+            <p>The published browser build lets players start a race, pause to compare options, and review changes in the timing and strategy panels. The simulation uses simplified race behavior and dry conditions. The tests show whether specific software behaviors work as expected. Real race accuracy would need separate validation against additional data. The project gave me a concrete way to turn something I observed while playing into a change an agent could implement and test.</p>
+          </div>
+          <figure class="case-media pipeline">
+            <img src="assets/pitwall-pipeline.png" alt="Pit Wall pipeline from the game design document to the 2D prototype, 3D and telemetry, playtest fixes, and release.">
+            <figcaption>Development pipeline adapted from the project’s game design document and agent task log.</figcaption>
+          </figure>
+          <div class="case-details">
+            <div><h4>AI Use</h4><p>Codex contributed substantial implementation, debugging, automated checks, and packaging. I chose the game’s scope and progression, supplied references and models, and gave feedback based on visible behavior during play.</p></div>
+            <div><h4>What I’d do next</h4><p>Run a short playtest with new players and see whether they can explain why a pit call changed the race. Use their observations to improve the timing display and debrief.</p></div>
+          </div>
+        </article>
+
+        <div class="project-pair">
+          <article class="project case" id="alvernia-logins">
+            <h3>Alvernia Logins Redesign</h3>
+            <figure class="case-media"><img class="thumbnail" src="assets/alvernia-logins.jpg" loading="lazy" alt="Classic redesign of the Alvernia Logins directory with campus-service cards."></figure>
+            <div class="case-links"><a href="https://ethanmarcin0.github.io/alvernia-logins-redesign/">Open the directory prototype</a></div>
+            <h4>Case study</h4>
+            <p>The assignment was to improve how people find campus services. I explored two layouts and chose the Classic version because it kept the familiar directory structure. I requested larger branding and service text and flagged empty space in the two-column layout. The revised student prototype uses full-width audience sections with search, filters, and saved links. It links to the university’s existing services.</p>
+            <h4>AI Use</h4><p>Codex helped review references, build the prototypes, implement my revisions, and check the desktop and phone layouts. I chose the design and directed changes to its wording, readability, and layout.</p>
+            <h4>What I’d do next</h4><p>Give students a short list of services to find on their phones and record where they hesitate or choose the wrong link.</p>
+          </article>
+          <article class="project case" id="reading-explorer">
+            <h3>Reading &amp; Alvernia Explorer</h3>
+            <figure class="case-media"><img class="thumbnail" src="assets/explorer.png" loading="lazy" alt="Reading and Alvernia Explorer guide with filters and local points of interest."></figure>
+            <div class="case-links"><a href="projects/explorer/index.html">Open the globe and flight lab</a></div>
+            <h4>Case study</h4>
+            <p>This CesiumJS lab pairs a simulated flight over Reading with a guide to local historical and university sites. A Slow Tour control sets the speed to 30 meters per second while preserving whether the simulation is paused. In a break-and-repair exercise, the project checked whether movement stayed consistent as the elapsed time per update changed.</p>
+            <h4>AI Use</h4><p>I chose the cybersecurity context and asked to add more Reading and Alvernia sights. Codex implemented the flight controls, guide, and tests. The movement tests record the failure and repair after an elapsed-time multiplier was removed and restored.</p>
+            <h4>What I’d do next</h4><p>Check how the flight controls and map behave on a phone, then verify any new campus coordinates against a reliable source before adding markers.</p>
+          </article>
+          <article class="project case" id="racecraft">
+            <h3>RaceCraft Lab</h3>
+            <figure class="case-media"><img class="thumbnail" src="assets/racecraft.png" loading="lazy" alt="RaceCraft calculator comparing zero-, one-, and two-stop strategies with a cost breakdown."></figure>
+            <div class="case-links"><a href="projects/racecraft/index.html">Try the strategy calculator</a></div>
+            <h4>Case study</h4>
+            <p>This midterm prototype shows new motorsport fans how tire wear and pit-lane time change race strategy. It compares zero, one, and two stops using the same set of inputs and shows where each option gains or loses time. The model uses fictional inputs and a constant wear penalty, so the comparisons illustrate the trade-off under simplified assumptions.</p>
+            <h4>AI Use</h4><p>I chose the Formula 1 topic and local delivery. Codex wrote the initial prototype, added the cost breakdown, and ran model and browser checks.</p>
+            <h4>What I’d do next</h4><p>Add two tire compounds with different wear rates and test situations where one compound changes the recommended number of stops.</p>
+          </article>
+          <article class="project case" id="forensic-ai">
+            <h3>Forensic AI Case Assistant</h3>
+            <figure class="case-media"><img class="thumbnail" src="assets/forensic-ai.png" loading="lazy" alt="Illustration of the Forensic AI workflow from a synthetic export through search to source review."></figure>
+            <div class="case-links"><a href="projects/forensic-ai.html">Read the project walkthrough</a></div>
+            <h4>Case study</h4>
+            <p>The local Python assistant helps review exported forensic records by keyword and date range. It shows the records behind a result so a reviewer can check the answer. I flagged a result that did not contain the keyword I asked for. The follow-up work tightened the way explicit keyword requests are routed and checked the behavior using synthetic records.</p>
+            <h4>AI Use</h4><p>I directed the workflow and flagged search behavior that needed correction. Codex helped implement the interface, search logic, and automated checks. The project can use an optional model to draft summaries with citations.</p>
+            <h4>What I’d do next</h4><p>Expand the synthetic evaluation cases with ambiguous keywords, missing records, and timezone differences. Record when the assistant should ask for clarification.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="about" aria-labelledby="about-heading">
+      <div class="section-heading"><h2 id="about-heading">About &amp; AI Use Statement</h2></div>
+      <div class="case-text">
+        <p>I’m Ethan Marcin, a cybersecurity student at Alvernia University with a minor in forensic science. I’m interested in digital forensics and in building tools that help investigators check evidence. In AI 101, I used Codex to explore ideas, implement features, and test projects. I chose the goals and made decisions about what to change. When something looked wrong, such as a search result that missed the keyword I asked for, I reported the behavior so it could be tested and corrected. For the examples on this site, I describe the agent’s contribution and my own role. I use synthetic data when demonstrating forensic workflows and check the records behind a generated answer before relying on it.</p>
+      </div>
+    </section>
+
+    <section class="section" id="ai-resume" aria-labelledby="ai-resume-heading">
+      <div class="section-heading"><h2 id="ai-resume-heading">Résumé highlights for AI work</h2></div>
+      <ul class="resume-bullets case-text">
+        <li>Directed AI-assisted development of a browser race strategy simulator, defined the game loop, and reported issues found in gameplay for targeted fixes.</li>
+        <li>Developed a Python forensic case assistant with Codex and evaluated keyword matching and date filters with synthetic evidence records.</li>
+        <li>Guided an AI-assisted campus directory redesign, selected the Classic layout, and specified readability and navigation improvements.</li>
+        <li>Scoped an AI-assisted CesiumJS flight lab around cybersecurity verification and added a local sights guide to the project brief.</li>
+      </ul>
+    </section>
+
+    <section class="section" id="skills" aria-labelledby="skills-heading">
+      <div class="section-heading"><span class="section-number">01</span><h2 id="skills-heading">Technical foundation</h2></div>
+      <p class="lead">A growing foundation in software, Linux, networking, and digital-forensics workflows—built through coursework, an internship, and independent projects.</p>
+      <div class="skills">
+        <article class="skill-card"><h3>Forensic analysis</h3><p>Autopsy · Cellebrite Physical Analyzer · Magnet Forensics Axiom · GrayKey · UFED · TX2 Tableau Forensic Imager</p></article>
+        <article class="skill-card"><h3>Development &amp; data</h3><p>Python · SQL · C++ · PostgreSQL · Visual Studio Code · Command line</p></article>
+        <article class="skill-card"><h3>Systems &amp; security</h3><p>Linux · Kali Linux · Nmap · Network connectivity testing · Hack The Box · Cryptography fundamentals</p></article>
+        <article class="skill-card"><h3>Professional practice</h3><p>Evidence intake documentation · Device photography · Written communication · Teamwork · Customer service · Problem-solving</p></article>
+      </div>
+    </section>
+
+    <section class="section" id="experience" aria-labelledby="experience-heading">
+      <div class="section-heading"><span class="section-number">02</span><h2 id="experience-heading">Experience</h2></div>
+      <div class="experience">
+        <article class="timeline-card"><div class="timeline-date">May 2026 – July 2026<span>Reading, PA</span></div><div><h3>Digital Forensics Intern</h3><p class="company">Berks County District Attorney's Office, Forensic Services Unit</p><ul><li>Rotated through forensic disciplines, with a primary focus on the digital-forensics laboratory.</li><li>Documented the arrival condition of electronic devices through photographs and detailed notes.</li><li>Used Cellebrite Physical Analyzer, Magnet Forensics Axiom, Autopsy, GrayKey, UFED, and a TX2 Tableau Forensic Imager under unit supervision.</li><li>Observed court hearings and an autopsy to understand the broader forensic process.</li></ul></div></article>
+        <article class="timeline-card"><div class="timeline-date">August 2022 – Present<span>Mechanicsburg, PA</span></div><div><h3>Store Associate, Giant Direct</h3><p class="company">The GIANT Company</p><ul><li>Shop and prepare Giant Direct customer orders accurately and efficiently.</li><li>Collaborate with coworkers to manage changing priorities and customer needs.</li><li>Supported management responsibilities while developing professional problem-solving and customer-service skills.</li></ul></div></article>
+        <article class="timeline-card"><div class="timeline-date">August 2025<span>Reading, PA</span></div><div><h3>Orientation Weekend Leader</h3><p class="company">Alvernia University</p><ul><li>Welcomed new students and helped them transition to campus life while modeling professionalism, inclusion, respect, and peer mentorship.</li></ul></div></article>
+        <article class="timeline-card"><div class="timeline-date">June 2021 – August 2022<span>Mechanicsburg, PA</span></div><div><h3>Store Associate</h3><p class="company">Benny's Pet Depot</p><ul><li>Assisted customers, stocked shelves, and operated the register.</li></ul></div></article>
+      </div>
+    </section>
+
+    <section class="section" id="other-work" aria-labelledby="other-work-heading">
+      <div class="section-heading"><h2 id="other-work-heading">Additional coursework</h2></div>
+      <div class="supporting-projects">
+        <article class="project"><h3>Hash-Verified Storage-Media File Preparation Tool</h3><p>Built a Python utility to prepare hash-verified logical files from external storage for examination in Autopsy.</p><a href="https://github.com/ethanmarcin0/mac-autopsy-logical-collector">View the collector on GitHub</a></article>
+        <article class="project"><h3>Mock Bookstore Database</h3><p>Developed a relational database for a mock bookstore using PostgreSQL.</p></article>
+        <article class="project"><h3>Python Programming Projects</h3><p>Built an eight-ball game and a pizza-shop simulator for introductory programming coursework.</p></article>
+      </div>
+    </section>
+
+    <section class="section" id="education" aria-labelledby="education-heading">
+      <div class="section-heading"><span class="section-number">04</span><h2 id="education-heading">Education &amp; involvement</h2></div>
+      <div class="education">
+        <div><article class="education-card"><h3>Alvernia University</h3><p><strong>Bachelor of Science in Cybersecurity</strong>, Minor in Forensic Science<br>Expected May 2028</p><p class="coursework"><strong>Relevant coursework:</strong> Intro to Programming, Intro to IT, Operating Systems, Databases, Object-Oriented Programming, Cryptography, Computer Networking and Cybersecurity, Artificial Intelligence and Technology, and The Forensics Profession.</p></article><article class="education-card" style="margin-top: 1rem;"><h3>East Pennsboro High School</h3><p>High School Diploma · June 2023</p></article></div>
+        <aside class="activities-card"><h3>Training &amp; activities</h3><ul><li>Currently pursuing EC-Council Digital Forensics Essentials training</li><li>MAC Academic Honors, 2024–2025</li><li>Alvernia University Track and Field, Athlete · August 2023 – Present</li><li>Student Athlete Advisory Council (SAAC)</li><li>Community volunteer: Maddie's Miracles Festival (2024) and Autism Walk (2025)</li></ul></aside>
+      </div>
+    </section>
+  </main>
+
+  <footer><div class="container footer-row"><span>© 2026 Ethan Marcin</span><a href="#top">Back to top</a></div></footer>
+</body>
+</html>

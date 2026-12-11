@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101721">
+  <title>RaceCraft Lab | Strategy explorer</title>
+  <meta name="description" content="An illustrative race strategy explorer for new motorsport fans.">
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to calculator</a>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <div class="brand"><span class="brand-mark" aria-hidden="true">RC</span><span>RACECRAFT <b>LAB</b></span></div>
+      <span class="header-tag">AI101 MIDTERM PROTOTYPE</span>
+    </div>
+  </header>
+
+  <main id="main" class="shell">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="eyebrow"><span class="eyebrow-line"></span> THE STRATEGY DESK / 01</div>
+      <h1 id="hero-title">What does a pit stop <em>cost?</em></h1>
+      <p>Explore how tire wear and pit loss change an illustrative race strategy. Adjust the scenario, compare zero, one, and two stops, and inspect how the estimate was made.</p>
+      <div class="hero-meta"><span>For new motorsport fans</span><span>Fictional model</span><span>No live race data</span></div>
+    </section>
+
+    <div class="dashboard">
+      <section class="panel controls" aria-labelledby="scenario-title">
+        <div class="section-heading"><span class="section-index">01</span><div><p class="kicker">SET THE CONDITIONS</p><h2 id="scenario-title">Your scenario</h2></div></div>
+        <p class="section-intro">Each value is an assumption for this classroom model.</p>
+        <div class="presets" aria-label="Example scenarios"><span>TRY A SCENARIO</span><button type="button" data-preset="balanced">Balanced</button><button type="button" data-preset="highWear">High wear</button><button type="button" data-preset="longPit">Long pit lane</button></div>
+        <form id="scenario-form">
+          <label for="laps">Race length <span>laps</span></label>
+          <input id="laps" name="laps" type="number" min="6" max="80" step="1" value="30" required>
+          <label for="base">Fresh-tire lap <span>seconds</span></label>
+          <input id="base" name="base" type="number" min="40" max="180" step="0.1" value="90" required>
+          <label for="wear">Wear penalty <span>seconds added per tire lap</span></label>
+          <input id="wear" name="wear" type="number" min="0" max="3" step="0.01" value="0.35" required>
+          <label for="pit">Pit-lane loss <span>seconds per stop</span></label>
+          <input id="pit" name="pit" type="number" min="0" max="120" step="0.1" value="21" required>
+          <button class="primary-button" type="submit">Compare strategies <span aria-hidden="true">↗</span></button>
+        </form>
+        <div id="error" class="error" role="alert" hidden></div>
+      </section>
+
+      <section class="panel results" aria-labelledby="result-title">
+        <div class="section-heading"><span class="section-index">02</span><div><p class="kicker">THE COMPARISON</p><h2 id="result-title">Estimated finish</h2></div></div>
+        <p id="result-summary" class="result-summary" aria-live="polite"></p>
+        <div class="table-scroll"><table><caption class="sr-only">Estimated race times for zero, one and two pit stops</caption><thead><tr><th scope="col">Strategy</th><th scope="col">Pit after lap</th><th scope="col">Estimated time</th></tr></thead><tbody id="result-body"></tbody></table></div>
+        <div class="breakdown" aria-labelledby="breakdown-title"><div class="breakdown-heading"><h3 id="breakdown-title">Where the time goes</h3><p>Extra seconds beyond fresh-tire laps</p></div><div class="legend"><span><i class="swatch wear"></i> Tire wear</span><span><i class="swatch pit"></i> Pit loss</span></div><div id="breakdown-bars" class="breakdown-bars"></div><p id="winner-explanation" class="winner-explanation"></p></div>
+        <div class="note"><span class="note-icon" aria-hidden="true">i</span><p>Times are simulated estimates, not predictions. The model assumes identical fresh tires after each stop, constant pace and linear wear. It ignores traffic, weather, rules, and safety cars.</p></div>
+      </section>
+    </div>
+    <footer><span>RACECRAFT LAB / AI101</span><span>Learn the tradeoff. Check the assumptions.</span></footer>
+  </main>
+</body>
+</html>

@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Forensic AI Case Assistant | Ethan Marcin</title>
+  <style>
+    body { margin: 0; font: 1rem/1.65 system-ui, sans-serif; color: #20191b; background: #f2f0ed; }
+    main { max-width: 70ch; margin: auto; padding: 2rem 1.25rem 3rem; }
+    h1 { line-height: 1.1; margin: 1.5rem 0 .8rem; }
+    h2 { font-size: 1.25rem; color: #6b1d32; }
+    a { color: #6b1d32; font-weight: 700; }
+    figure { margin: 1.4rem 0; }
+    img { display: block; width: 100%; height: auto; }
+    figcaption { font-size: .9rem; }
+    a:focus-visible { outline: 3px solid #946411; outline-offset: 4px; }
+  </style>
+</head>
+<body>
+  <main>
+    <a href="../index.html#forensic-ai">Back to the portfolio</a>
+    <h1>Forensic AI Case Assistant</h1>
+    <p>This Python project indexes exported records for local review. It uses SQLite for search and can optionally draft an answer with citations that point back to the indexed records.</p>
+    <figure>
+      <img src="../assets/forensic-ai.png" alt="Three stages of the assistant: load a synthetic export, search by keyword and date, and review source records.">
+      <figcaption>Illustrated workflow with a fictional example. No case files are included in this walkthrough.</figcaption>
+    </figure>
+    <h2>Example review</h2>
+    <ol>
+      <li>Load a synthetic export with known sample records.</li>
+      <li>Search one category for a specific phrase during a defined UTC date range.</li>
+      <li>Open the matching records and compare the source text with what the assistant reported.</li>
+    </ol>
+    <h2>How I used AI</h2>
+    <p>I chose the workflow and pointed out when the assistant returned results that missed the requested word. Codex helped build the search and review interface and add regression checks. Synthetic testing checks specific behaviors. An examiner still needs to verify the underlying records and investigate missing coverage.</p>
+  </main>
+</body>
+</html>
